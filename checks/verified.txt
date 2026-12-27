@@ -1,0 +1,8 @@
+Tight Shannon rank 45. Facets from Shannon, additional grouped Ingleton, and the shared space: 62 14 3
+Each of the last three bounds is separately necessary.
+Two-by-two core. Verified 18 templates and 1365 integral decompositions.
+Verified 8211 lifts including 5970 of intermediate rank. All 63 predicted ranks agree.
+Enumerating the outer cone by exact double description.
+All 56207 rays agree. Primitive d counts [(1, 65), (2, 2496), (3, 12331), (4, 17972), (5, 9954), (6, 7465), (7, 2226), (8, 2138), (9, 496), (10, 672), (11, 140), (12, 142), (13, 20), (14, 52), (15, 2), (16, 20), (17, 16)]
+All 79 facets verified. Counts for q=0, intermediate q, q=d 49 41040 15118
+PASS

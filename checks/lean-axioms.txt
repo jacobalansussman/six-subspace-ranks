@@ -1,0 +1,4 @@
+'SixRanks.dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixRanks.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixRanks.shared_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixRanks.observed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

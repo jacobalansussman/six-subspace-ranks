@@ -1,0 +1,331 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.97in,centering,headheight=14pt,headsep=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,xcolor}
+\definecolor{ink}{RGB}{20,68,95}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ex}[thm]{Example}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\zero}{\varnothing}
+\newcommand{\repo}{\href{https://github.com/jacobalansussman/six-subspace-ranks}{\texttt{six-subspace-ranks} repository}}
+\setlength\emergencystretch{1.5em}
+\raggedbottom
+\allowdisplaybreaks
+\pagestyle{headings}
+
+\newcommand{\ann}{^{\perp}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ao}{A_{\rm sum}}
+\newcommand{\Co}{C_{\rm sum}}
+\title[One arbitrary block]{Shared pairings for six subspaces\\and a face with one arbitrary block}
+\author[Jacob A. Sussman]{Jacob A. Sussman}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+Given two triples of subspaces, take traces in the intersection of their spans. We derive linear rank inequalities by comparing two radicals of a common pairing there. As an application, choose three of six labels as independent spanning axes, with the remaining labels given by a three-by-three array of blocks. Allow one arbitrary square block and require the other eight to be invertible. We prove that the resulting exposed face of the closed all-fields cone has dimension 18, with 79 facets and 56\,207 extreme rays. Three of the facets require inequalities beyond the specified Shannon and grouped Ingleton tests. The construction uses an integral two-by-two core and two linked subspace choices. All primitive rays occur over every infinite field. The unrestricted polyhedrality question remains open.
+\end{abstract}
+\maketitle
+
+
+\section{Statement and coordinates}
+Let $\Lr_6$ be the closed conic hull of the arrays $h(S)=\dim\sum_{s\in S}V_s$ of six labelled finite-dimensional subspaces over arbitrary fields. We write $h(\varnothing)=0$. Order the labels $E_1,E_2,E_3,F_1,F_2,F_3$, and number masks from the least significant bit. Write $B=\{1,2,3\}$, $K=\{1,2\}$ and $\bar i=B\setminus\{i\}$.
+
+Choose $E_1,E_2,E_3$ as the coordinate summands of $(\F^d)^3$. Each $F_j$ is the image of a column of three maps from $\F^d$ to the axes. In the array $H$ so obtained, each block except $H_{33}$ is invertible. Allow $q=\rk H_{33}$ to vary from zero to $d$. Denote the closed conic hull of these tables by $\mathcal P$.
+
+\begin{thm}\label{result}
+The cone $\mathcal P$ is an exposed face of $\Lr_6$, of dimension 18. It is rational polyhedral, with 79 facets and 56\,207 extreme rays. Every primitive ray in the coordinates below is realized at its stated dimension over any infinite field. The numbers of rays at $q=0$, $0<q<d$, and $q=d$ are respectively $49$, $41\,040$, and $15\,118$.
+\end{thm}
+
+The extremes $q=0$ and $q=d$ give the missing-block and invertible-block cases. The intermediate rays show that taking conic combinations of the two ends does not suffice. No classification of all arrangements by such faces is known here.
+
+Use coordinates $w=(d,w_1,\ldots,w_{16},q)$. In order, the masks for $w_i$ are
+\[
+ (24,25,26,28,\ 40,41,42,44,\ 48,49,50,52,\ 56,57,58,60).
+\]
+Write $e(S)$ for the number of axes in a mask. At the $i$th mask use $h(S)=(1+e(S))d+w_i$. Use $h(35)=2d+q$ and $h(S)=\min(3,|S|)d$ elsewhere. Indeed for retained rows $I\subseteq B$ and columns $J\subseteq B$,
+\begin{equation}\label{dict}
+ h(E_{B\setminus I}F_J)=(3-|I|)d+\rk H[I,J].
+\end{equation}
+Here and below a subscript set on a label denotes a sum. This formula accounts for every rectangle, including a pair of rows against all columns and its transpose. The 18 coordinates have no common divisor on a primitive table, since the coordinate changes on their span are integral both ways.
+
+Our outer tests are the Shannon inequalities, the grouped Ingleton inequalities described in Section~\ref{check}, and the bounds in Section~\ref{shared}. Ingleton's inequality \cite{ingleton} and the four-variable description \cite{hammer} are classical. Dougherty, Freiling and Zeger \cite{dfz} give the five-variable description and many six-variable inequalities. Sun \cite{sun} proves nonpolyhedrality for larger numbers of variables. Our proof needs no prior classification at either endpoint. It uses computer enumeration for the finite comparison in Section~\ref{check}.
+
+\section{A shared pairing for arbitrary six labels}\label{shared}
+In this section the labels are unrestricted. Put $W=E_B\cap F_B$ and $n=\dim W$. Write
+\[
+ I_S=E_S\cap W,\qquad J_T=F_T\cap W .
+\]
+All dimensions of these spaces and their cross intersections are observed. Indeed $I_S\cap J_T=E_S\cap F_T$, of dimension $h(E_S)+h(F_T)-h(E_S F_T)$. All annihilators below are taken inside $W$ or $W^*$.
+
+Use the spaces
+\[
+ A_i=I_i,\quad C_j=J_{\bar j}\ann,\quad
+ U_i=I_{\bar i}\ann,\quad V_j=J_j.
+\]
+Write $A_S,C_T$ for sums, $a_S,c_T$ for their dimensions. Thus $A_S\subseteq I_S$, which need not be equality. For two subspaces in opposite sides of the pairing write $[D,L]$ for its rank on them. Set
+\begin{align*}
+ r_{ij}&=[A_i,C_j]=a_i-\dim(I_i\cap J_{\bar j}),\\
+ m_{ij}&=[U_i,V_j]=\dim J_j-\dim(I_{\bar i}\cap J_j).
+\end{align*}
+These are all observed. Put $a=a_{12},c=c_{12}$, $\Ao=a_1+a_2$, $\Co=c_1+c_2$, and
+\begin{align*}
+ R&=\sum_{i,j\in K}r_{ij},\qquad
+ M=m_{13}+m_{23},\qquad L=m_{31}+m_{32},\qquad q=m_{33},\\
+ D_A&=(\Ao+a_{13}+a_{23})/2-r_{31}-r_{32},\\
+ D_C&=(\Co+c_{13}+c_{23})/2-r_{13}-r_{23}.
+\end{align*}
+
+\begin{thm}\label{ambient}
+Every arrangement satisfies
+\begin{equation}\label{max}
+ R+3n+q\ \ge\ M+L+a+c+\max(\Ao,D_A)+\max(\Co,D_C).
+\end{equation}
+To obtain four linear inequalities on the 63 observed ranks, expand the maxima and replace all two-index dimensions on the right by
+\begin{align}
+ a_{ij}&\ \ge\ a_i+a_j-\dim(E_i\cap E_j),\notag\\
+ c_{ij}&\ \ge\ c_i+c_j-(h(F_B)-n).\label{low}
+\end{align}
+These inequalities hold on the entire closed cone. The same statements hold after any relabelling.
+\end{thm}
+
+\begin{proof}
+Consider the core pairing between $A_K$ and $C_K$, with ranks
+\[
+ N=[A_K,C_K],\qquad b_i=[A_i,C_K],\qquad e_j=[A_K,C_j]\quad (i,j\in K).
+\]
+Set $b=b_1+b_2$ and $e=e_1+e_2$. We first have
+\begin{equation}\label{ing}
+ R\ge b+e-N.
+\end{equation}
+Map $C_1,C_2$ by evaluation into $A_1^*\oplus A_2^*$. The two images have dimensions $e_1,e_2$ and sum dimension $N$. Project their intersection to each axis. The two projections together are injective on that intersection, and each projection lies in an intersection of dimension $r_{i1}+r_{i2}-b_i$. This gives \eqref{ing} even if the original spaces overlap.
+
+Put $P=A_K\ann$, $Q=C_K\ann$, with $U_3\subseteq P$ and $V_3\subseteq Q$. The rank on $P,Q$ is $p=n-a-c+N$. Its radicals are $D=P\cap C_K$ and $G=Q\cap A_K$, of dimensions $c-N$ and $a-N$. Write
+\[
+ u=\dim U_3,\quad v=\dim V_3,\quad x=\dim(U_3\cap D),\quad y=\dim(V_3\cap G).
+\]
+After removing the radicals, the pairing is perfect of dimension $p$. Consequently
+\begin{equation}\label{s}
+ s:=u+v-n+a+c-q\le N+x+y,\qquad x\le u-q,\quad y\le v-q .
+\end{equation}
+Indeed the images have dimensions $u-x,v-y$ and their pairing has rank $q$.
+
+If $j\in K$, let $j'$ be the other index of $K$. The space $V_j$ annihilates $C_{j'}$. The part of $D$ in $C_{j'}$ has dimension $c_{j'}-e_{j'}$. Thus $m_{3j}\le u-x+c-N-c_{j'}+e_{j'}$. The transposed argument bounds $m_{i3}$. Summing gives
+\begin{align}
+ 2(x+N)&\le X+e,\qquad X=2u-L+2c-\Co,\notag\\
+ 2(y+N)&\le Y+b,\qquad Y=2v-M+2a-\Ao.\label{xy}
+\end{align}
+In addition $U_{i'}\subseteq A_{\{i,3\}}\ann$ and $V_3\subseteq C_K\ann$. Their rank is at most $n-a_{i3}-c+b_i+r_{31}+r_{32}$. Summing and transposing gives
+\begin{align}
+ b&\ge b_0:=M-2n+2c+2D_A-\Ao,\notag\\
+ e&\ge e_0:=L-2n+2a+2D_C-\Co.\label{be}
+\end{align}
+
+For clarity, put $Z=M+L-3n-q+a+c$. Equations \eqref{ing}--\eqref{be} give the following four lower bounds on $R$.
+\begin{align*}
+ 2s-X-Y-n+a+c+q&=Z+\Ao+\Co,\\
+ 2s-X-\tfrac12Y+\tfrac12 b_0-v+q&=Z+D_A+\Co,\\
+ 2s-Y-\tfrac12X+\tfrac12 e_0-u+q&=Z+\Ao+D_C,\\
+ s-\tfrac12(X+Y)+\tfrac12(b_0+e_0)&=Z+D_A+D_C .
+\end{align*}
+For the first, $b+e-N\ge2s-X-Y+N$ and $N\ge s-u-v+2q$. For the second use $2x\le X+e-2N$ and $2y\le(Y+b)/2-N+v-q$ in $2s\le2N+2x+2y$, then $b\ge b_0$. The third exchanges the sides. For the last use $2s\le X+Y+b+e-2N$ and bound half of $b+e$ from below. Taking their maximum gives \eqref{max}.
+
+The first bound in \eqref{low} follows by inclusion. For the second, $F_{\bar i}+F_{\bar j}=F_B$. Each of $J_{\bar i},J_{\bar j}$ loses at most $h(F_B)-n$ dimensions relative to the corresponding $F$-space. Their sum therefore has dimension at least $h(F_B)-2(h(F_B)-n)$. Its codimension in $W$ is $\dim(C_i\cap C_j)$, giving the claim. All substituted inequalities are homogeneous and linear, so they pass to conic combinations and limits.
+\end{proof}
+
+\subsection{The next rank table}
+There is more information behind \eqref{max}. For every $S,T\subseteq B$ record
+\[
+ t(S,T)=[A_S,C_T].
+\]
+All nine choices of the exceptional pair must use the same $t$. In fact there is a second six-label table with the three formal axes $A_i^*$ in their external direct sum and three labels given by the images of $C_j$ under evaluation. Its entries are
+\[
+ h'(E_{B\setminus S}F_T)=\sum_{i\notin S}a_i+t(S,T).
+\]
+This identity holds with overlaps among the original $A_i$ or among the $C_j$. It follows just by projecting the column images. Thus \eqref{max} and every other valid ambient inequality can be imposed again on this one table. The operation is simultaneous across all corners. Intermediate dimensions are bounded by a fixed multiple of $h(63)$, so at any fixed recursion depth the joint constraints persist under taking limits, by subsequences after conic combination. We have no general bound on the needed depth or a converse to this recursion.
+
+\section{Constructing the face from the core}\label{construct}
+Return to the matrix model. Denote its required ranks by $k(I,J)$ from \eqref{dict}. Now $W=F_B$, $n=k(B,B)$, and
+\begin{equation}\label{input}
+\begin{aligned}
+ a_i&=n-k(\bar i,B),& c_j&=n-k(B,\bar j),\\
+ r_{ij}&=k(\bar i,\bar j)-n+a_i+c_j .
+\end{aligned}
+\end{equation}
+Indeed the coordinate functionals on row $i$ restrict to the subspace $U_i$ of $W^*$, and $V_j=F_j$. The annihilators of the other two rows and of the other two columns are $A_i,C_j$. Each of the two triples $A_i$ and $C_j$ is internally independent. For instance a relation among $C_j$ may be evaluated on $F_i$ to show that the $i$th term vanishes there and hence everywhere. The pairing rank of $A_i\ann$ against $C_j\ann$ gives \eqref{input}. In this case the lower bounds in \eqref{low} are equalities.
+
+We give a sufficient test for constructing $H$ over an infinite field. We only need sufficiency here, as Section~\ref{check} supplies the outer bound. Use nonnegative integral data with $0\le q\le d$ and
+\begin{equation}\label{base}
+\begin{aligned}
+ &\sum a_i,\ \sum c_j\le n,\qquad 0\le r_{ij}\le\min(a_i,c_j),\\
+ &\sum_{k\ne i}a_k\le n-d,\qquad n-a_i\le2d ,
+\end{aligned}
+\end{equation}
+and the last line also for the $c$'s. These imply $a_i,c_j\le d$. In the rest of the construction $a_S,c_T$ denote sums of the indicated dimensions.
+
+\subsection{Extending a prescribed two-by-two part}
+Supply an actual two-by-two block matrix with row sizes $a_1,a_2$ and column sizes $c_1,c_2$. Its single block ranks are $r_{ij}$ on $K\times K$. Record its submatrix ranks $t_0(S,T)$, including the two row ranks $b_i$, two column ranks $e_j$, total $N$ and zeros on empty selections. We shall use this matrix as the indicated part of the pairing of the $A_i$ with the $C_j$. Set
+\begin{equation}\label{cap}
+\begin{split}
+ T(I,J)=\min_{S\subseteq I,\ H'\subseteq J}\Big\{&
+ a_{I\setminus S}+c_{J\setminus H'}+t_0(S\cap K,H'\cap K)\\
+ &+\sum_{(i,j)\in(S\times H')\setminus(K\times K)}r_{ij}\Big\}.
+\end{split}
+\end{equation}
+
+\begin{lem}\label{fill}
+The five remaining blocks can be chosen with the prescribed individual ranks so that every submatrix has rank $T(I,J)$ simultaneously.
+\end{lem}
+\begin{proof}
+Start with zero blocks outside the core. Add a generic rank-one term in block $ij$ a total of $r_{ij}$ times for each such block. For a selection containing that block, let its current rank be $l$, and let $l_1,l_2$ be the ranks after deleting row group $i$ or column group $j$, respectively. Its generic new rank is
+\[
+ \min(l+1,l_1+a_i,l_2+c_j).
+\]
+Indeed a vector supported on row group $i$ can be chosen outside the current column space precisely if $l<l_1+a_i$, and likewise on the other side. When both conditions hold the outer product raises rank by one. Otherwise rank cannot rise and a generic addition preserves it. Each maximal minor condition holds on a nonempty open set of the vector parameters. Their finite intersection has a point over any infinite field.
+
+Before the additions the formula with outside capacities zero is exact, by the cost of deleting rows and columns. Increasing a single capacity by one changes the minimum by the displayed rule. Terms deleting either endpoint have minimum $\min(l_1+a_i,l_2+c_j)$ and the other terms increase by one. Induction proves the assertion, including the single-block ranks.
+\end{proof}
+
+Impose the following further requirements.
+\begin{align}
+ T(B,B)&\ge a_B+c_B-n,\label{embed}\\
+ n-a_{\bar i}-c_{\bar j}+T(\bar i,\bar j)&\ge d
+ \qquad ((i,j)\ne(3,3)).\label{ordinary}
+\end{align}
+The filled pairing embeds as independent $A_i$ in an $n$-space $W$ and independent $C_j$ in $W^*$. Choose coordinate $A_i$ first. The prescribed evaluations leave a kernel of dimension $c_B-T(B,B)$ in the formal sum of the $C_j$. By \eqref{embed} it fits into the remaining $n-a_B$ dual coordinates, so the total map can be made injective.
+
+Put $P_i=A_{\bar i}\ann$, $Q_j=C_{\bar j}\ann$. Then
+\[
+ [P_i,Q_j]=n-a_{\bar i}-c_{\bar j}+T(\bar i,\bar j).
+\]
+We will choose $d$-spaces $U_i\subseteq P_i$ and $V_j\subseteq Q_j$. The difficulty is that $U_3,V_3$ are linked by their required rank $q$.
+
+\subsection{The two linked choices}
+As before put $P=P_3$, $Q=Q_3$, $p=n-a-c+N$, $D=P\cap C_K$, $G=Q\cap A_K$. Require two integers $x,y$ satisfying
+\begin{align}
+ &0\le x\le c-N,\quad 0\le y\le a-N,\quad
+ 2d-x-y-p\le q,\notag\\
+ &q\le d-x\le p,\qquad q\le d-y\le p,\label{link}\\
+ &x\le c_j-N+e_{j'},\qquad y\le a_i-N+b_{i'} \quad(i,j\in K),\label{avoid}\\
+ &d-x+T(B,K)-N\ge a_3,\qquad
+ d-y+T(K,B)-N\ge c_3.\label{project}
+\end{align}
+In \eqref{link} both $d-x$ and $d-y$ must lie in $[q,p]$.
+
+\begin{lem}\label{couple}
+Under these hypotheses $U_3,V_3$ can be chosen so that
+\[
+ [U_3,V_3]=q,\quad [U_3,Q_j]=[P_i,V_3]=d\quad(i,j\in K),
+ \qquad [U_3,A_3]=a_3,\quad [C_3,V_3]=c_3 .
+\]
+\end{lem}
+\begin{proof}
+In $P/D$ and $Q/G$ choose spaces of dimensions $d-x,d-y$ with pairing rank $q$. The quotients are in perfect duality. After choosing the first space, the second must meet its annihilator in dimension $d-y-q$. This is possible exactly under \eqref{link}, and either marginal space can be arbitrary. Lift them and adjoin arbitrary $x$- and $y$-spaces in the respective radicals.
+
+We justify simultaneity of generic requirements on the two sides. The choices just made form one orbit under invertible transformations preserving the pairing. In the perfect quotients this follows by choosing a basis adapted to the first space and the annihilator of the second, whose intersection dimension is fixed. Arbitrary invertible changes on the radicals and arbitrary shears from the quotients to the radicals account for the lifts. With fixed splittings the acting parameters form a product of general linear groups and affine spaces, with the inverse transpose action on the paired quotient. In particular any finite set of nonempty open conditions on the choices can be achieved together. This follows also by clearing determinants and avoiding the zero set of a nonzero polynomial over an infinite field.
+
+For any map $f$ on $P$ the generic rank on the resulting $U_3$ is
+\[
+ \min\{d,\ \rk f,\ d-x+\rk(f|_D)\}.
+\]
+Indeed first choose $x$ general vectors of $D$ and then $d-x$ general vectors of $P$ independent modulo $D$. By the marginal freedom these give a general allowed $U_3$. For evaluation on $Q_j$, $j\in K$, the full rank is at least $d$ by \eqref{ordinary}. The rank on $D$ is exactly $c_j-N+e_{j'}$ since $D\cap C_{\bar j}=D\cap C_{j'}$, by independence. Apply \eqref{avoid}. For evaluation on $A_3$ the full rank is $a_3$, and the rank on $D$ is $T(B,K)-N$ by restricting the map on $C_K$ to its kernel on $A_K$. Now use \eqref{project}. The transposed choices work the same way, proving all requirements.
+\end{proof}
+
+\begin{prop}\label{make}
+The integral data satisfying \eqref{base}--\eqref{project}, with a realized core as specified, suffice for the full array in \eqref{dict} if the desired ranks are those from \eqref{input}, the single blocks and the forced one-row and one-column ranks.
+\end{prop}
+\begin{proof}
+Fix $U_3,V_3$ as in Lemma~\ref{couple}. Choose the other $U_i,V_j$ generically. All ordinary block pairings then have rank $d$ by \eqref{ordinary} and the lemma. We need every pair of row spaces to span $A_i\ann$ for the omitted index $i$, and dually for column spaces.
+
+For $U_1,U_2$, the ambient spaces $P_1,P_2$ sum to $A_3\ann$. Each has dimension at least $d$ and the sum has dimension at most $2d$. General $d$-spaces in them span the sum. Indeed each can cover its quotient by the intersection, with enough dimensions left between them to cover that intersection. For $U_i,U_3$ with $i\in K$, $P_i+U_3=A_{i'}\ann$ by surjectivity onto $A_3^*$. Its dimension is at most $2d$, so a general $d$-space in $P_i$ still suffices. The three row spaces span $W^*$ by surjectivity, and the same proof applies to the column spaces. All are nonempty open requirements.
+
+Pair bases of the $U_i$ against bases of the $V_j$ to form $H$. The full rank is $n$. Deleting one row group or column group gives $n-a_i$ or $n-c_j$, and deleting both gives $n-a_i-c_j+r_{ij}$. Every single row against two or more columns and every single column against two or more rows contains an invertible block. This checks every submatrix rank, completing the construction.
+\end{proof}
+
+\section{The finite proof}\label{check}
+The \repo\ includes human-readable lists of the 79 normals and 8\,211 representative rays with seven extra integers per ray. Here are the details needed to audit the computation without trusting the search that produced these lists.
+
+\subsection{Outer halfspaces and the face}
+The elemental Shannon rows used are the six terminal monotonicity tests and all conditional pair submodularities. The grouped Ingleton tests take disjoint nonempty sets $X,Y,Z,T$ of the six labels, with a disjoint common conditioning set $D$ possibly empty. Impose
+\[
+ I(X;Y\mid D)\le I(X;Y\mid ZD)+I(X;Y\mid TD)+I(Z;T\mid D),
+\]
+where $I(X;Y\mid D)=h(XD)+h(YD)-h(D)-h(XYD)$. Juxtaposition denotes union. For validity pass to the quotient by $D$ and take the intersection of the first two sums. Its images modulo the third and fourth sums have dimensions at most the first two terms on the right, and the joint kernel has dimension at most the last term.
+
+Restrict these rows and the four expanded bounds of Theorem~\ref{ambient} to the 18 coordinates. In \texttt{facets.json} the inward rows consist of 62 Shannon rows, 14 further grouped Ingleton rows and three further rows from \eqref{max}. The choice $\Ao,\Co$ in the maxima is already among the earlier rows. The checker verifies all memberships by substitution. Each of the three additional choices is separately necessary. For instance
+\[
+ (3,\ 2,1,1,2,\ 3,2,2,1,\ 3,2,2,2,\ 5,3,3,3,\ 1)
+\]
+satisfies the entire specified Shannon and Ingleton list, but the left side minus the right side for $D_A,D_C$ with \eqref{low} is $-1$. This comparison does not assert that no other known rank inequality gives the same restriction, or that these forms are facets in 63 coordinates.
+
+The Shannon rows vanishing identically on the displayed parametrization have rank 45, verified by a nonzero minor modulo 1009 and the 18 independent coordinate directions in their common kernel. The sum of those rows exposes the intersection of the coordinate span with $\Lr_6$. In that intersection all 18 coordinates are nonnegative. This follows from monotonicity and the fixed rank $2d$ of an axis and one graph label, or the fixed rank $d$ of one graph when no axis is selected. The check at mask 35 uses the two axes. Thus one may start the outer enumeration in the nonnegative orthant.
+
+\subsection{Exact enumeration}
+The checker cuts the orthant by the 79 rows, using integer double description. For a new row $f$, keep all rays on its nonnegative side. For each adjacent pair $v,w$ with $f(v)>0>f(w)$, add the primitive vector along $f(v)w-f(w)v$. A new ray on the cutting hyperplane must come from a two-dimensional face unless it was already present. Two distinct rays are adjacent exactly when there is no third ray tight on all rows tight on both. This follows by taking their smallest common face. The implementation indexes the sets of tight rows and skips pairs sharing fewer than 16 independent constraints as certified by an insufficient number of rows.
+
+The list of 18-dimensional rays used below spans the ambient space, and the checker verifies that every ray satisfies the input constraints. Hence all intermediate cones have full dimension. The C++ implementation bounds the absolute input coefficients by 10 and retained coordinates by $10^7$. Before division the largest needed product difference has absolute value at most $2\cdot18\cdot10\cdot10^{14}$, within signed 64-bit range. It uses 97 of 128 incidence bits. Each of the 79 rows has 17 independent tight rays as verified modulo 1009. Enumeration returns the following primitive ray counts.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Condition & Rays & Representatives\\\midrule
+$q=0$&49&20\\
+$0<q<d$&41\,040&5\,970\\
+$q=d$&15\,118&2\,221\\\midrule
+Total&56\,207&8\,211\\\bottomrule
+\end{tabular}
+\end{center}
+The symmetries interchange the first two row groups, interchange the first two column groups, and transpose the array. The last operation exchanges complementary deletion indices in \eqref{dict}. It acts on this model even though it is not a relabelling of the six spaces.
+
+\subsection{Inner realizations}
+Each entry of \texttt{lifts.json} gives a primitive representative $w$ followed by
+\[
+ (N,b_1,b_2,e_1,e_2,x,y).
+\]
+The checker recovers \eqref{input} and tests the full list of inequalities of Section~\ref{construct}. It also recomputes all 63 entries using the submatrix ranks predicted by Proposition~\ref{make}. These are symbolic rank checks. The following explicit construction handles the only small matrix required as input to that proposition.
+
+The 1\,365 distinct two-by-two core profiles in the certificates each decompose by integer addition into the following 18 templates.
+\begin{enumerate}
+\item Use one nonzero scalar entry, two in a common row or column, or three anywhere. Use ones on the support and omit zero row or column groups. These are twelve templates.
+\item With all entries nonzero use the all-ones array for rank one, and change the bottom right entry to a scalar outside $\{0,1\}$ for rank two.
+\item Double one row size. In that row put the two standard column vectors of length two, and put two ones in the remaining row. Include both row choices and both transposes.
+\end{enumerate}
+Their row and column sizes equal their row and column ranks. Therefore after taking direct sums and adding zero rows and columns to reach sizes $a_i,c_j$, the prescribed profiles hold exactly. The recursive search in \texttt{templates.py} returns integer template indices. The checker sums the nine entries of those templates to verify every decomposition. No saturation or integer decomposition property for untested points is required.
+
+Proposition~\ref{make} now supplies a realization over any infinite field for every representative, with no common scaling. Applying the eight symmetries gives precisely the enumerated rays. Thus the outer cone is contained in $\mathcal P$, which in turn is contained in the exposed intersection already bounded by the outer cone. This proves Theorem~\ref{result}, including the closure assertion.
+
+\section{Scope and formal verification}
+The proof fixes eight invertible projections. If several blocks are prescribed at intermediate ranks, a choice attaining one pairing rank need not leave the other projections generic. Moreover a six-tuple need not have three independent spanning axes. Neither the theorem nor the recursion above settles polyhedrality for unrestricted six-tuples.
+
+The Lean declarations \texttt{SixRanks.shared\_pairing} and \texttt{SixRanks.observed\_bounds} prove the two inequalities of Theorem~\ref{ambient} for actual finite-dimensional subspaces. The proof uses dimension addition, monotonicity and integer arithmetic. The correspondence can be read with
+\[
+ (A,B,C,P,S,T,Z,V)=(I_1,I_2,I_3,I_{12},J_{23},J_{13},J_{12},J_3).
+\]
+The function $\operatorname{gain}(X,Y)$ is $\dim X-\dim(X\cap Y)$. In the two maxima the factors of two clear denominators. In the doubled second maximum each term contributes $4n$, and $2c=2n-2\dim(S\cap T)$. These contributions cancel the $6n$ on the left. The passage to limits is an ordinary linearity argument outside Lean. The construction and finite proof of Theorem~\ref{result} are also outside Lean.
+
+\subsection*{Computational materials}
+The source, the exact certificates and the two Lean modules are available in the \repo. Run \texttt{python3 -B verify.py} in its \texttt{checks} directory with a C++17 compiler supporting 128-bit integer masks. The project provides separate instructions for building the Lean declarations.
+
+\subsection*{AI assistance}
+The author selected the question and directed the investigation. OpenAI ChatGPT and Codex were used extensively to develop the arguments, write the manuscript, produce and run the computational checks, and formalize Theorem~\ref{ambient}. The work has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\bibitem{dfz} R. Dougherty, C. Freiling and K. Zeger,
+\href{https://arxiv.org/abs/0910.0284}{\emph{Linear rank inequalities on five or more variables}}, arXiv:0910.0284, 2009.
+\bibitem{hammer} D. Hammer, A. Romashchenko, A. Shen and N. Vereshchagin,
+\href{https://www.lirmm.fr/~ashen/mathtext/inequal/final.pdf}{\emph{Inequalities for Shannon entropy and Kolmogorov complexity}},
+J. Comput. System Sci. \textbf{60} (2000), 442--464.
+\bibitem{ingleton} A. W. Ingleton, \emph{Representation of matroids}, in Combinatorial Mathematics and its Applications, D. J. A. Welsh, ed., Academic Press, 1971, 149--167.
+\bibitem{sun} H. Sun, \href{https://arxiv.org/abs/2612.07556}{\emph{Linear rank cones are not polyhedral}}, arXiv:2612.07556, 2026.
+\end{thebibliography}
+\end{document}
