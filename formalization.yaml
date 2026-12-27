@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Shared pairing bounds for six subspaces"
+  description: >-
+    Two bounds for arbitrary triples of subspaces in a finite-dimensional vector
+    space over a field. The first controls traces by a common pairing. The second
+    uses observable dimensions and combines four rank inequalities into one statement.
+  authors: ["Jacob Sussman"]
+  # Applies to the formalization and checking code. The manuscript in paper/ is excluded.
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jacob Sussman"]
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["15A03", "94A17"]
+
+sources:
+  - title: "Shared pairings for six subspaces and a face with one arbitrary block"
+    type: paper
+    authors: ["Jacob Sussman"]
+    location: "paper/main.pdf"
+    relationship: formalizes
+    note: "Theorem 2.1 for represented subspaces. See Section 5 for the dictionary. The manuscript is excluded from the code license."
+
+related_formalizations: []
+status:
+  scope: >-
+    Both subspace inequalities of Theorem 2.1 are proved in Solution.lean.
+    The linear extension to the closed cone, the construction, the enumeration
+    and the exposed-face classification of Theorem 1.1 are outside this scope.
+    No global polyhedrality statement is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: "Interactive Lean 4.37.0, Mathlib, dimension identities and omega."
+      cost:
+        wall_time: "Not tracked separately from the mathematical investigation"
+        spend_usd: "not tracked"
+        hardware: "Local Apple silicon machine and hosted model inference"
+      prompting_notes: "Investigate shared compatibility of subspace decompositions and prepare the resulting inequalities for verification."
+  spend_usd: "not tracked"
+  notes: "Jacob Sussman directed the research. AI developed arguments, wrote and tested the formal proofs, and drafted the manuscript."
+
+fidelity:
+  divergences: >-
+    Dimensions are integers. Doubling clears denominators, and expansion of
+    annihilator dimensions cancels the ambient terms. The four observable
+    linear bounds are expressed using two maxima. The formal ambient vector
+    space is finite-dimensional, which includes the span of any six finite-dimensional labels.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Lean compilation and axiom inspection were run locally. No independent human review or completed Comparator run is claimed."
+
+alignment:
+  namespace: "SixRanks"
+  statements:
+    - source: "Theorem 2.1, shared pairing inequality"
+      lean: "SixRanks.shared_pairing"
+      module: "Solution"
+      status: "proved"
+      note: "The gain is the dimension of a subspace modulo its intersection with a second subspace."
+    - source: "Theorem 2.1, observed bounds for subspaces"
+      lean: "SixRanks.observed_bounds"
+      module: "Solution"
+      status: "proved"
+      note: "Substitutes the lower bounds on pair dimensions. The cone-closure step is outside Lean."
+
+acknowledgements: "Lean, Mathlib, OpenAI ChatGPT and Codex."

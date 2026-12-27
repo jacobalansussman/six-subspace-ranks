@@ -1,8 +1,17 @@
 # Shared pairings for six subspaces and a face with one arbitrary block
 
-Jacob A. Sussman · 27 December 2026
+Jacob Sussman · 27 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proofs](Solution.lean) · [Exact computation](checks/verify.py)
+
+## Code license
+
+Copyright 2026 Jacob Sussman.
+
+The Lean formalization, build configuration, and computational checking code
+are licensed under the [Apache License, Version 2.0](LICENSE) (SPDX identifier
+`Apache-2.0`). The manuscript files in `paper/` are excluded from this code
+license. Third-party dependencies retain their own licenses.
 
 ## What is proved
 
